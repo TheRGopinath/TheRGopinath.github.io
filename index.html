@@ -31,6 +31,7 @@ body::before{
     radial-gradient(35% 40% at 5% 95%,rgba(42,8,12,.95),transparent 70%);
   filter:blur(24px);
   animation:drift 24s ease-in-out infinite alternate;
+  translate:var(--gx,0) var(--gy,0);transition:translate 1.4s cubic-bezier(.22,.8,.24,1);
 }
 body::after{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -110,6 +111,7 @@ footer a{color:inherit}
   @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 }
 </style>
+<script src="assets/interactive.js" defer></script>
 </head>
 <body>
 <header>

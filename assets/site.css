@@ -103,6 +103,7 @@ p{margin:0 0 1em}
     radial-gradient(40% 40% at 10% 90%,rgba(42,8,12,.9),transparent 70%);
   filter:blur(20px);
   animation:drift 22s ease-in-out infinite alternate;
+  translate:var(--gx,0) var(--gy,0);transition:translate 1.2s cubic-bezier(.22,.8,.24,1);
 }
 .hero::after{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
