@@ -8,115 +8,126 @@
 <meta property="og:title" content="Rohith Gopinath">
 <meta property="og:description" content="Quantum physics, code, philosophy and food. Pick a side.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f2efef">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js" defer></script>
 <style>
-  .landing{min-height:100vh;grid-template-rows:auto 1fr auto;padding-bottom:0}
-  .landing .title{padding-top:40px;padding-bottom:40px}
-  .landing .f1{grid-column:2;grid-row:1}
-  .landing .f2{grid-column:4;grid-row:1 / span 3;align-self:start}
-  .door figcaption{padding-right:16px}
-  .door .tag{display:block;color:var(--muted);margin-top:2px}
-  .door .desc{display:block;margin-top:10px;max-width:36ch}
-  .door ul{list-style:none;padding:0;margin:10px 0 0}
-  .door li::before{content:"— ";color:var(--rust)}
-  .door .enter{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:500}
-  .door kbd{font:11px var(--mono);border:1px solid var(--ink);padding:1px 6px}
-  .door:hover .enter{color:var(--rust)}
-  .landing .lede{font-size:1.05rem}
-  .landing footer{grid-column:1 / span 3;grid-row:3;align-self:end;padding:24px 28px 28px;font-size:.8rem}
-  .landing footer a{text-decoration:none}
-  .landing footer a:hover{text-decoration:underline}
-  @media (hover:none){.door kbd{display:none}}
-  @media (max-width:860px){
-    .landing{min-height:0}
-    .landing .f1{grid-column:1;grid-row:2}
-    .landing .f2{grid-column:2;grid-row:2;padding-top:72px}
-    .landing .title{grid-row:1;padding:56px 16px 40px}
-    .landing footer{grid-column:1 / -1;padding:32px 16px}
-    .door figcaption{padding:0 10px 0 0}
-  }
+*{box-sizing:border-box}
+html{height:100%;background:#3F0D12}
+body{
+  margin:0;min-height:100%;display:flex;flex-direction:column;position:relative;isolation:isolate;
+  font:300 16.5px/1.65 "Roboto","Helvetica Neue",Arial,system-ui,sans-serif;
+  color:#FBE4E3;background:#3F0D12;
+  -webkit-font-smoothing:antialiased;
+}
+/* faint four-column grid, as on the inner pages */
+body::before{
+  content:"";position:absolute;inset:0 max(20px,calc((100% - 808px) / 2));z-index:-1;pointer-events:none;
+  border-left:1px solid rgba(251,228,227,.08);border-right:1px solid rgba(251,228,227,.08);
+  background-image:linear-gradient(to right,rgba(251,228,227,.08) 1px,transparent 1px);
+  background-size:50% 100%;
+}
+::selection{background:#FBE4E3;color:#3F0D12}
+.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:500}
+header{padding:clamp(48px,10vh,100px) 20px 10px;text-align:center}
+.kicker{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#E9A9AE}
+h1{font-size:clamp(2.3rem,8.5vw,5.6rem);letter-spacing:-.01em;line-height:1.02;margin:16px 0 16px}
+.lede{margin:0 auto;max-width:46ch;text-wrap:balance;color:#F2CFCF;font-size:1.05rem}
+
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 0 52px}
+.choices{display:grid;grid-template-columns:repeat(2,380px);gap:48px}
+@media (max-width:860px){.choices{grid-template-columns:minmax(0,1fr);width:100%;gap:32px}main{padding-left:20px;padding-right:20px}body::before{inset:0 20px;background-image:none}}
+
+/* the two windows */
+.win{
+  display:block;text-decoration:none;color:#1C0709;background:#FAF7F7;
+  overflow:hidden;border:1px solid rgba(251,228,227,.25);
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.6);
+  animation:float 8s ease-in-out infinite;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.win.personal{animation-delay:-4s}
+.win:hover,.win:focus-visible{animation-play-state:paused;transform:translateY(-8px);border-color:#FBE4E3;box-shadow:0 32px 64px -24px rgba(0,0,0,.7);outline:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.win{animation:none}}
+
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#FBE4E3;border-bottom:1px solid #E2D2D2;font:12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#6E5457}
+.bar i{width:9px;height:9px;display:inline-block}
+.bar i:nth-child(1){background:#9B111E}.bar i:nth-child(2){background:#B5263E}.bar i:nth-child(3){background:#E9A9AE}
+.bar span{margin-left:auto;margin-right:auto;transform:translateX(-16px)}
+
+.body{padding:28px 30px 26px}
+.body .tag{font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#9B111E}
+.personal .body .tag{color:#B5263E}
+.body h2{font-size:2.4rem;margin:8px 0 10px;line-height:1.05}
+.body p{margin:0 0 18px;color:#6E5457}
+.body ul{list-style:none;padding:0;margin:0 0 22px;border-top:1px solid #E2D2D2}
+.body li{padding:8px 0;border-bottom:1px solid #E2D2D2;font-size:.94rem}
+.body li::before{content:"— ";color:#9B111E}
+.personal .body li::before{color:#B5263E}
+.enter{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:.92rem}
+.enter kbd{font:11px ui-monospace,Menlo,Consolas,monospace;border:1px solid #1C0709;padding:2px 6px;color:#1C0709;font-weight:400}
+.arrow{display:inline-block;transition:transform .2s}
+.win:hover .arrow{transform:translateX(5px)}
+.academic .bar{background:#9B111E;color:#FBE4E3;border-color:#9B111E}
+.academic .bar i:nth-child(1){background:#FBE4E3}.academic .bar i:nth-child(2){background:#E9A9AE}.academic .bar i:nth-child(3){background:#D46A78}
+
+footer{text-align:center;padding:0 20px 28px;font-size:.82rem;color:#D9A2A6}
+footer a{color:inherit}
+@media (hover:none){.enter kbd{display:none}}
 </style>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
-  <button class="sq close" type="button" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
-  <div class="menu-cols">
-    <div><h4>Rohith Gopinath</h4><ul><li><a href="">Home</a></li><li><a href="cv/Rohith_Gopinath_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li><li><a href="https://github.com/TheRGopinath">GitHub</a></li></ul></div>
-    <div><h4>Academic</h4><ul><li><a href="academic/#research">Research</a></li><li><a href="academic/#projects">Projects</a></li><li><a href="academic/#code">Code</a></li><li><a href="academic/#talks">Talks</a></li><li><a href="academic/#cv">CV</a></li><li><a href="academic/#contact">Contact</a></li></ul></div>
-    <div><h4>Personal</h4><ul><li><a href="personal/#now">Now</a></li><li><a href="personal/#writing">Writing</a></li><li><a href="personal/#kitchen">Kitchen</a></li><li><a href="personal/#bookshelf">Bookshelf</a></li><li><a href="personal/#closedspace">ClosedSpace</a></li></ul></div>
-  </div>
-</div>
-<div class="frame">
-<aside class="rail rail-l">
-  <button class="sq dark" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h10M2 13h12" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
-  <a class="monogram" href="" aria-label="Home">R<i></i>G</a>
-  <a class="sq line-t" href="cv/Rohith_Gopinath_CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV (PDF)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h7l3 3v11H4z M11 2v3h3 M6.5 9h5 M6.5 12h5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></a>
-</aside>
+<body>
+<header>
+  <div class="kicker">Physics · Code · Philosophy · Food</div>
+  <h1 class="serif">Rohith Gopinath</h1>
+  <p class="lede">Two sides of the same person. Where would you like to start?</p>
+</header>
 
-<main class="canvas" id="main">
-  <div class="hero landing g">
-    <a class="fig door f1" href="academic/" aria-label="Academic: research, code and CV">
-      <img src="assets/fig/mps.svg" alt="" width="800" height="560">
-      <figcaption>
-        <b>Academic</b>
-        <span class="tag">For colleagues &amp; committees</span>
-        <span class="desc">Quantum Simulations, Quantum Machine Learning And Open Systems Dynamics At IIT Bombay.</span>
+<main>
+  <div class="choices">
+    <a class="win academic" href="academic/" aria-label="Academic: research, code and CV">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>academic.tex</span></div>
+      <div class="body">
+        <div class="tag">For colleagues &amp; committees</div>
+        <h2 class="serif">Academic</h2>
+        <p>Quantum Simulations, Quantum Machine Learning And Open Systems Dynamics At IIT Bombay.</p>
         <ul>
           <li>Research &amp; projects</li>
           <li>Code &amp; tools</li>
           <li>Talks, awards &amp; CV</li>
         </ul>
-        <span class="enter">Enter →<kbd>A</kbd></span>
-      </figcaption>
+        <div class="enter"><span>Enter <span class="arrow">→</span></span><kbd>A</kbd></div>
+      </div>
     </a>
 
-    <a class="fig door f2" href="personal/" aria-label="Personal: writing, recipes and books">
-      <img src="assets/fig/books-black.svg" alt="" width="600" height="800">
-      <figcaption>
-        <b>Personal</b>
-        <span class="tag">For friends &amp; the curious</span>
-        <span class="desc">Essays I'm Thinking Through, Food I Cook, Books I've Read, And The Space I'm Building.</span>
+    <a class="win personal" href="personal/" aria-label="Personal: writing, recipes and books">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>personal.md</span></div>
+      <div class="body">
+        <div class="tag">For friends &amp; the curious</div>
+        <h2 class="serif">Personal</h2>
+        <p>Essays I'm Thinking Through, Food I Cook, Books I've Read, And The Space I'm Building.</p>
         <ul>
           <li>Writing on philosophy</li>
           <li>The kitchen: recipes</li>
           <li>The bookshelf</li>
         </ul>
-        <span class="enter">Enter →<kbd>P</kbd></span>
-      </figcaption>
+        <div class="enter"><span>Enter <span class="arrow">→</span></span><kbd>P</kbd></div>
+      </div>
     </a>
-
-    <div class="title">
-      <div class="kicker">Physics · Code · Philosophy · Food</div>
-      <h1>Rohith<br>Gopinath</h1>
-      <p class="lede">Two sides of the same person. Where would you like to start?</p>
-    </div>
-
-    <footer>
-      <a href="https://github.com/TheRGopinath">GitHub</a> · © <span id="y">2026</span> Rohith Gopinath
-    </footer>
   </div>
 </main>
 
-<aside class="rail rail-r">
-  <a class="sq line" href="mailto:rohith.gopinath.1@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14v10H2z M2 4l7 6 7-6" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></a>
-  <a class="vlabel" href="personal/">Personal side →</a>
-  <a class="sq dark" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a>
-</aside>
-</div>
+<footer>
+  <a href="https://github.com/TheRGopinath">GitHub</a> · © <span id="y">2026</span> Rohith Gopinath
+</footer>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
   // Keyboard shortcuts: A → academic, P → personal
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (document.body.classList.contains('menu-open')) return;
     var k = e.key.toLowerCase();
     if (k === 'a') location.href = 'academic/';
     if (k === 'p') location.href = 'personal/';

@@ -8,15 +8,13 @@ Plain HTML and CSS: no build step and no Jekyll (`.nojekyll` is set). Edit a fil
 
 | Path | What it is |
 |---|---|
-| `index.html` | Landing page with two captioned figures, Academic and Personal (keyboard: `A` / `P`) |
+| `index.html` | Landing page with two floating cards, Academic and Personal (keyboard: `A` / `P`) |
 | `academic/index.html` | Research, other projects, code, talks, education, honours |
 | `cv/Rohith_Gopinath_CV.pdf` | Your CV. To update it, upload a new PDF with the same file name |
 | `personal/index.html` | Now, writing, kitchen (recipes), bookshelf, ClosedSpace |
 | `personal/writing/_template.html` | Copy this to start a new essay |
 | `personal/recipes/_template.html` | Copy this to start a new recipe |
-| `assets/site.css` | Shared styles (palette: black #000000, rust #9e4531 used sparingly, pale #f2efef; type: Playfair Display + Roboto; thin column grid behind each page) |
-| `assets/site.js` | Menu overlay, scroll fade-ins and the footer year (the site works without it) |
-| `assets/fig/` | Line-art figures (SVG) used as the "images" on each page |
+| `assets/site.css` | Shared styles (palette: bordeaux #3F0D12, blush #FBE4E3, ruby #9B111E, crimson #B5263E on pale paper #F4EFEF; type: Playfair Display + Roboto; faint four-column grid behind each page) |
 | `404.html` | Not-found page |
 
 ## Adding things

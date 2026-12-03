@@ -8,48 +8,30 @@
 <meta property="og:title" content="Rohith Gopinath · Personal">
 <meta property="og:description" content="Essays on philosophy, recipes, books, and what I'm building.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f2efef">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer></script>
 <style>
   /* bookshelf rows */
   .books:empty{display:none}
-  .books{list-style:none;margin:0;padding:0}
-  .books li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
-  .books .t{font-family:var(--serif);font-size:1.25rem}
+  .books{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .books li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .books .t{font-family:var(--serif);font-size:1.2rem}
   .books .a{color:var(--muted)}
-  .books .s{font-size:.75rem;color:var(--rust);align-self:center}
+  .books .s{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);align-self:center}
   .books .n{grid-column:1/-1;font-size:.95rem}
-  .now{font-size:1.05rem}
-  .now li{padding:16px 0;border-top:1px solid var(--line)}
-  .now li:first-child{border-top:0;padding-top:0}
-  .now li::before{content:"— ";color:var(--rust)}
+  .now li{padding:8px 0 8px 22px;position:relative}
+  .now li::before{content:"→";position:absolute;left:0;color:var(--accent)}
 </style>
 </head>
-<body id="top">
+<body class="theme-personal">
 <a class="skip" href="#main">Skip to content</a>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
-  <button class="sq close" type="button" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
-  <div class="menu-cols">
-    <div><h4>Rohith Gopinath</h4><ul><li><a href="../">Home</a></li><li><a href="../cv/Rohith_Gopinath_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li><li><a href="https://github.com/TheRGopinath">GitHub</a></li></ul></div>
-    <div><h4>Academic</h4><ul><li><a href="../academic/#research">Research</a></li><li><a href="../academic/#projects">Projects</a></li><li><a href="../academic/#code">Code</a></li><li><a href="../academic/#talks">Talks</a></li><li><a href="../academic/#cv">CV</a></li><li><a href="../academic/#contact">Contact</a></li></ul></div>
-    <div><h4>Personal</h4><ul><li><a href="../personal/#now">Now</a></li><li><a href="../personal/#writing">Writing</a></li><li><a href="../personal/#kitchen">Kitchen</a></li><li><a href="../personal/#bookshelf">Bookshelf</a></li><li><a href="../personal/#closedspace">ClosedSpace</a></li></ul></div>
-  </div>
-</div>
-<div class="frame">
-<aside class="rail rail-l">
-  <button class="sq dark" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h10M2 13h12" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
-  <a class="monogram" href="../" aria-label="Home">R<i></i>G</a>
-  <a class="sq line-t" href="../cv/Rohith_Gopinath_CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV (PDF)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h7l3 3v11H4z M11 2v3h3 M6.5 9h5 M6.5 12h5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></a>
-</aside>
+<div class="wrap">
 
-<div class="canvas">
-<header class="topline">
-  <a class="name" href="../">Rohith Gopinath</a>
+<header class="topbar">
+  <a class="home" href="../">RG</a>
   <nav aria-label="Sections">
     <a href="#now">Now</a>
     <a href="#writing">Writing</a>
@@ -64,74 +46,63 @@
 
 <main id="main">
 
-<div class="hero g">
-  <a class="fig f1" href="#kitchen">
-    <img src="../assets/fig/bowl.svg" alt="Line drawing of a bowl and spoon seen from above" width="800" height="560">
-    <figcaption><b>The kitchen</b>Recipes I actually cook</figcaption>
-  </a>
-  <a class="fig f2" href="#bookshelf">
-    <img src="../assets/fig/books.svg" alt="Line drawing of a bookshelf" width="600" height="800">
-    <figcaption><b>The bookshelf</b>What I've read, with a line on each</figcaption>
-  </a>
-  <div class="title">
-    <div class="kicker">Off the clock</div>
-    <h1>Hi, I'm<br>Rohith.</h1>
-    <p>I like following a question until I can explain the answer in my own words or build something that lets me try it out. This is where the questions that aren't physics end up: essays, food, books, and a company.</p>
-    <p>Away from the screen I play basketball, practise guitar, work out, and cook arguably better food than your grandma.</p>
-  </div>
+<div class="hero">
+  <div class="kicker">Off the clock</div>
+  <h1>Hi, I'm Rohith.</h1>
+  <p>I like following a question until I can explain the answer in my own words or build something that lets me try it out. This is where the questions that aren't physics end up: essays, food, books, and a company.</p>
+  <p>Away from the screen I play basketball, practise guitar, work out, and cook arguably better food than your grandma.</p>
 </div>
 
 <!-- ======================= NOW ======================= -->
-<section id="now" class="g">
+<section id="now">
   <div class="section-head"><h2>Now</h2><span class="muted">What I'm up to these days</span></div>
-  <div class="cell span-2 c2 m-full">
-  <ul class="plain now">
+  <ul class="plain now prose">
     <li>Finishing my M.Sc. at IIT Bombay, with a thesis on quantum reservoir computing. <a href="../academic/">Academic side →</a></li>
     <li>Building <a href="#closedspace">ClosedSpace</a> in Kerala.</li>
     <li>Reading and writing about philosophy.</li>
   </ul>
-  </div>
 </section>
 
 <!-- ======================= WRITING ======================= -->
-<section id="writing" class="g">
+<section id="writing">
   <div class="section-head"><h2>Writing</h2><span class="muted">Mostly philosophy</span></div>
-  <div class="cell span-2 m-full">
-    <p class="prose">I want to use this space to work through questions I keep coming back to, put my own assumptions into words, and see how far an argument holds up when I take the time to write it out.</p>
+  <p class="prose">I want to use this space to work through questions I keep coming back to, put my own assumptions into words, and see how far an argument holds up when I take the time to write it out.</p>
+  <div class="grid two" style="margin-top:20px">
+    <!--
+      To publish an essay:
+      1. Copy personal/writing/_template.html to personal/writing/your-essay-name.html and write it.
+      2. Copy this card, point it at the new file, and delete the empty-state box below.
+      <article class="card">
+        <div class="kicker">Essay · Month 2026</div>
+        <h3><a href="writing/your-essay-name.html">Essay title</a></h3>
+        <p>A one- or two-sentence summary of the argument.</p>
+      </article>
+    -->
+    <div class="empty"><strong>The first essay is on its way.</strong>Check back soon.</div>
   </div>
-  <!--
-    To publish an essay:
-    1. Copy personal/writing/_template.html to personal/writing/your-essay-name.html and write it.
-    2. Copy this block, point it at the new file, and delete the empty-state box below.
-    <article class="entry span-2 m-full">
-      <div class="kicker">Essay · Month 2026</div>
-      <h3><a href="writing/your-essay-name.html">Essay title</a></h3>
-      <p>A one- or two-sentence summary of the argument.</p>
-    </article>
-  -->
-  <div class="empty span-2 m-full"><strong>The first essay is on its way.</strong>Check back soon.</div>
 </section>
 
 <!-- ======================= KITCHEN ======================= -->
-<section id="kitchen" class="g">
+<section id="kitchen">
   <div class="section-head"><h2>The kitchen</h2><span class="muted">Recipes I actually cook</span></div>
-  <!--
-    To add a recipe:
-    1. Copy personal/recipes/_template.html to personal/recipes/dish-name.html and fill it in.
-    2. Copy this block, point it at the new file, and delete the empty-state box below.
-    <article class="entry grid-1-m">
-      <div class="kicker">Kerala · 40 min</div>
-      <h3><a href="recipes/dish-name.html">Dish name</a></h3>
-      <p>Why it's good, in a sentence.</p>
-    </article>
-  -->
-  <div class="empty span-2 c2 m-full"><strong>Recipes coming soon.</strong>The grandma claim will be backed up with evidence.</div>
+  <div class="grid">
+    <!--
+      To add a recipe:
+      1. Copy personal/recipes/_template.html to personal/recipes/dish-name.html and fill it in.
+      2. Copy this card, point it at the new file, and delete the empty-state box below.
+      <article class="card">
+        <div class="kicker">Kerala · 40 min</div>
+        <h3><a href="recipes/dish-name.html">Dish name</a></h3>
+        <p>Why it's good, in a sentence.</p>
+      </article>
+    -->
+    <div class="empty"><strong>Recipes coming soon.</strong>The grandma claim will be backed up with evidence.</div>
+  </div>
 </section>
 
 <!-- ======================= BOOKSHELF ======================= -->
-<section id="bookshelf" class="g">
+<section id="bookshelf">
   <div class="section-head"><h2>The bookshelf</h2><span class="muted">What I've read, with a line on each</span></div>
-  <div class="cell span-3 c2 m-full">
   <!--
     To add a book, copy one <li> into the list below and delete the empty-state box.
     Status can be: Reading / Read / Re-reading.
@@ -142,15 +113,14 @@
     </li>
   -->
   <ul class="books"></ul>
-  <div class="empty" style="padding-left:0"><strong>Shelf being stocked.</strong>Books I've read, and what each one left me with, will appear here.</div>
-  </div>
+  <div class="empty" style="margin-top:16px"><strong>Shelf being stocked.</strong>Books I've read, and what each one left me with, will appear here.</div>
 </section>
 
 <!-- ======================= CLOSEDSPACE ======================= -->
-<section id="closedspace" class="g">
+<section id="closedspace">
   <div class="section-head"><h2>ClosedSpace</h2><span class="muted">Founder · 2025–present</span></div>
-  <div class="cell span-2 m-full">
-    <p class="prose" style="font-family:var(--serif);font-size:1.45rem;line-height:1.45">I also enjoy building a company! ClosedSpace is an early-stage wellness startup based in Kerala. We're building the next generation of human wellness.</p>
+  <div class="feature" style="border-left-color:var(--deep)">
+    <p class="prose" style="margin:0">I also enjoy building a company! ClosedSpace is an early-stage wellness startup based in Kerala. We're building the next generation of human wellness.</p>
   </div>
 </section>
 
@@ -161,12 +131,6 @@
   <span><a href="https://github.com/TheRGopinath">GitHub</a> · <a href="../academic/">Academic side →</a></span>
 </footer>
 </div>
-
-<aside class="rail rail-r">
-  <a class="sq line" href="mailto:rohith.gopinath.1@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14v10H2z M2 4l7 6 7-6" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></a>
-  <a class="vlabel" href="../academic/">Academic side →</a>
-  <a class="sq dark" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a>
-</aside>
-</div>
+<script>document.querySelectorAll('.y').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>
