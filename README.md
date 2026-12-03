@@ -14,7 +14,8 @@ Plain HTML and CSS: no build step and no Jekyll (`.nojekyll` is set). Edit a fil
 | `personal/index.html` | Now, writing, kitchen (recipes), bookshelf, ClosedSpace |
 | `personal/writing/_template.html` | Copy this to start a new essay |
 | `personal/recipes/_template.html` | Copy this to start a new recipe |
-| `assets/site.css` | Shared styles (palette: bordeaux #3F0D12, blush #FBE4E3, ruby #9B111E, crimson #B5263E on pale paper #F4EFEF; type: Playfair Display + Roboto; faint four-column grid behind each page) |
+| `assets/site.css` | Shared styles (palette: bordeaux #3F0D12, blush #FBE4E3, ruby #9B111E, crimson #B5263E; type: Playfair Display + Inter; rounded floating panels) |
+| `assets/site.js` | Gentle scroll-in motion for cards (the site works without it) |
 | `404.html` | Not-found page |
 
 ## Adding things

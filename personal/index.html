@@ -11,8 +11,9 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
 <style>
   /* bookshelf rows */
   .books:empty{display:none}
@@ -47,10 +48,23 @@
 <main id="main">
 
 <div class="hero">
-  <div class="kicker">Off the clock</div>
-  <h1>Hi, I'm Rohith.</h1>
-  <p>I like following a question until I can explain the answer in my own words or build something that lets me try it out. This is where the questions that aren't physics end up: essays, food, books, and a company.</p>
-  <p>Away from the screen I play basketball, practise guitar, work out, and cook arguably better food than your grandma.</p>
+  <div class="hero-inner">
+    <div class="kicker">Off the clock</div>
+    <h1>Hi, I'm Rohith.</h1>
+    <p>I like following a question until I can explain the answer in my own words or build something that lets me try it out. This is where the questions that aren't physics end up: essays, food, books, and a company.</p>
+    <p>Away from the screen I play basketball, practise guitar, work out, and cook arguably better food than your grandma.</p>
+  </div>
+  <div class="peek" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>now.md</span></div>
+    <div class="pbody">
+      <div class="kicker">These days</div>
+      <ul style="margin-top:12px">
+        <li>Finishing my M.Sc. thesis</li>
+        <li>Building ClosedSpace in Kerala</li>
+        <li>Reading and writing philosophy</li>
+      </ul>
+    </div>
+  </div>
 </div>
 
 <!-- ======================= NOW ======================= -->
