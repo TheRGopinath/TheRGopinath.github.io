@@ -14,7 +14,8 @@ Plain HTML and CSS: no build step and no Jekyll (`.nojekyll` is set). Edit a fil
 | `personal/index.html` | Now, writing, kitchen (recipes), bookshelf, ClosedSpace |
 | `personal/writing/_template.html` | Copy this to start a new essay |
 | `personal/recipes/_template.html` | Copy this to start a new recipe |
-| `assets/site.css` | Shared styles (palette: bordeaux #3F0D12, blush #FBE4E3, ruby #9B111E, crimson #B5263E) |
+| `assets/site.css` | Shared styles (palette: oxblood #3F0D12, ivory #F7F1E9, blush #F4E4DF, champagne gold #C6A577 / #7E5F36, ruby #9B111E, crimson #B5263E; type: Cormorant Garamond + Jost) |
+| `assets/site.js` | Scroll fade-ins and the footer year (the site works without it) |
 | `404.html` | Not-found page |
 
 ## Adding things

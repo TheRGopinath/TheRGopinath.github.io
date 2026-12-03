@@ -9,18 +9,23 @@
 <meta property="og:description" content="Essays on philosophy, recipes, books, and what I'm building.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
 <style>
   /* bookshelf rows */
   .books:empty{display:none}
   .books{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
   .books li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .books .t{font-family:var(--serif);font-size:1.2rem}
+  .books .t{font-family:var(--serif);font-size:1.45rem;font-weight:400}
   .books .a{color:var(--muted)}
-  .books .s{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);align-self:center}
+  .books .s{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);align-self:center}
   .books .n{grid-column:1/-1;font-size:.95rem}
-  .now li{padding:8px 0 8px 22px;position:relative}
-  .now li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+  .now li{padding:14px 0 14px 34px;position:relative;border-bottom:1px solid var(--line)}
+  .now li:last-child{border-bottom:0}
+  .now li::before{content:"";position:absolute;left:0;top:1.55em;width:18px;height:1px;background:var(--gold-ink)}
 </style>
 </head>
 <body class="theme-personal">
@@ -45,7 +50,7 @@
 
 <div class="hero">
   <div class="kicker">Off the clock</div>
-  <h1>Hi, I'm Rohith.</h1>
+  <h1>Hi, I'm <em>Rohith.</em></h1>
   <p>I like following a question until I can explain the answer in my own words or build something that lets me try it out. This is where the questions that aren't physics end up: essays, food, books, and a company.</p>
   <p>Away from the screen I play basketball, practise guitar, work out, and cook arguably better food than your grandma.</p>
 </div>
@@ -116,7 +121,7 @@
 <!-- ======================= CLOSEDSPACE ======================= -->
 <section id="closedspace">
   <div class="section-head"><h2>ClosedSpace</h2><span class="muted">Founder · 2025–present</span></div>
-  <div class="feature" style="border-left-color:var(--deep)">
+  <div class="feature">
     <p class="prose" style="margin:0">I also enjoy building a company! ClosedSpace is an early-stage wellness startup based in Kerala. We're building the next generation of human wellness.</p>
   </div>
 </section>
@@ -128,6 +133,5 @@
   <span><a href="https://github.com/TheRGopinath">GitHub</a> · <a href="../academic/">Academic side →</a></span>
 </footer>
 </div>
-<script>document.querySelectorAll('.y').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>
